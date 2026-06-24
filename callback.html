@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Connecting… – Streamer Clip Bait</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #0f0f1a;
+      color: #e0d7ff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+    }
+    .icon { font-size: 3rem; margin-bottom: 1.5rem; }
+    h1 { font-size: 1.75rem; font-weight: 800; color: #a855f7; margin-bottom: 0.75rem; }
+    p { color: #9ca3af; font-size: 0.95rem; line-height: 1.6; max-width: 480px; }
+    .code-box {
+      margin-top: 2rem;
+      background: #16082e;
+      border: 1px solid rgba(168,85,247,0.3);
+      border-radius: 12px;
+      padding: 1.25rem 2rem;
+      font-size: 0.85rem;
+      color: #c4b5fd;
+      max-width: 560px;
+      word-break: break-all;
+      text-align: left;
+    }
+    .code-box strong { color: #a855f7; }
+    .back { margin-top: 2rem; color: #7c3aed; text-decoration: none; font-size: 0.9rem; }
+    .back:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+  <div class="icon">&#128279;</div>
+  <h1>TikTok Authorization</h1>
+  <p>This page receives the OAuth callback from TikTok after you authorize Streamer Clip Bait. Copy the authorization code below and paste it into the terminal when prompted.</p>
+
+  <div class="code-box" id="output">Reading authorization code...</div>
+
+  <a class="back" href="index.html">&larr; Back to home</a>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const code  = params.get('code');
+      const state = params.get('state');
+      const error = params.get('error');
+      const box   = document.getElementById('output');
+
+      if (error) {
+        box.innerHTML = '<strong>Error:</strong> ' + error + '<br/><br/>Authorization was denied or an error occurred. Close this window and try again.';
+      } else if (code) {
+        box.innerHTML =
+          '<strong>Authorization Code:</strong><br/><br/>' + code +
+          (state ? '<br/><br/><strong>State:</strong><br/>' + state : '') +
+          '<br/><br/>Copy this code and paste it into your terminal.';
+      } else {
+        box.innerHTML = 'No authorization code found in the URL. Make sure TikTok redirected you to this page correctly.';
+      }
+    })();
+  </script>
+
+</body>
+</html>
